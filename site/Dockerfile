@@ -29,7 +29,7 @@ RUN apk add --no-cache brotli \
 # ---- Runtime stage: nginx with the Server header stripped ----
 # Plain alpine rather than nginx:*-alpine, so nginx and its nginx-mod-* modules come from the same
 # apk snapshot: the modules are ABI-sensitive and fail at startup against a mismatched binary.
-FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
 # nginx itself is not pinned: rebuild periodically to pick up Alpine's nginx patches.
 RUN apk add --no-cache nginx nginx-mod-http-headers-more nginx-mod-http-brotli
